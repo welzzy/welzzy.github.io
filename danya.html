@@ -1,1 +1,269 @@
+  
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для мамы 💖</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
+body {
+font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
+min-height: 100vh;
+background: linear-gradient(135deg, #ffe0f0 0%, #e0f0ff 50%, #f0e0ff 100%);
+background-size: 200% 200%;
+animation: bgShift 15s ease infinite;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+overflow: hidden;
+position: relative;
+}
+
+@keyframes bgShift {
+0%, 100% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+}
+
+/* Парящие сердечки на фоне */
+.floating-heart {
+position: fixed;
+font-size: 24px;
+opacity: 0.35;
+animation: floatUp linear infinite;
+pointer-events: none;
+z-index: 0;
+}
+@keyframes floatUp {
+0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+10% { opacity: 0.5; }
+90% { opacity: 0.5; }
+100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Основная карточка */
+.card {
+position: relative;
+z-index: 1;
+max-width: 560px;
+width: 100%;
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(10px);
+border-radius: 32px;
+padding: 40px 32px 32px;
+box-shadow: 0 20px 60px rgba(180, 120, 200, 0.25),
+0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+text-align: center;
+animation: cardPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes cardPop {
+0% { transform: scale(0.7) translateY(30px); opacity: 0; }
+100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.emoji-big {
+font-size: 64px;
+display: inline-block;
+animation: bounce 2s ease-in-out infinite;
+margin-bottom: 8px;
+}
+@keyframes bounce {
+0%, 100% { transform: translateY(0) scale(1); }
+50% { transform: translateY(-12px) scale(1.08); }
+}
+
+h1 {
+font-size: 28px;
+color: #d6457b;
+margin-bottom: 8px;
+font-weight: 700;
+letter-spacing: 0.5px;
+}
+
+.subtitle {
+color: #8a6ba8;
+font-size: 15px;
+margin-bottom: 24px;
+min-height: 22px;
+}
+
+.cursor {
+display: inline-block;
+width: 2px;
+height: 16px;
+background: #8a6ba8;
+vertical-align: middle;
+margin-left: 3px;
+animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Статус-плашка */
+.status {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+background: #fff0f6;
+padding: 10px 20px;
+border-radius: 999px;
+margin-bottom: 24px;
+font-size: 14px;
+color: #6b4a7a;
+box-shadow: 0 4px 14px rgba(214, 69, 123, 0.15);
+}
+.dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+background: #38d39f;
+box-shadow: 0 0 0 0 rgba(56, 211, 159, 0.7);
+animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+0% { box-shadow: 0 0 0 0 rgba(56, 211, 159, 0.7); }
+70% { box-shadow: 0 0 0 12px rgba(56, 211, 159, 0); }
+100% { box-shadow: 0 0 0 0 rgba(56, 211, 159, 0); }
+}
+
+/* Список «переменных» в стиле кода, но милый */
+.code-box {
+background: #fff8fc;
+border: 2px dashed #ffd0e8;
+border-radius: 20px;
+padding: 20px 22px;
+text-align: left;
+font-family: 'Courier New', monospace;
+font-size: 14.5px;
+line-height: 1.9;
+color: #5a4a6a;
+margin-bottom: 24px;
+}
+.code-box .key { color: #d6457b; }
+.code-box .val { color: #6b5bd4; }
+.code-box .str { color: #38a87a; }
+
+/* Кнопка */
+.btn {
+background: linear-gradient(135deg, #ff8fc4, #a78bfa);
+color: #fff;
+border: none;
+padding: 14px 32px;
+font-size: 16px;
+font-weight: 600;
+border-radius: 999px;
+cursor: pointer;
+box-shadow: 0 8px 22px rgba(214, 69, 123, 0.35);
+transition: transform 0.2s, box-shadow 0.2s;
+font-family: inherit;
+}
+.btn:hover {
+transform: translateY(-3px) scale(1.04);
+box-shadow: 0 12px 28px rgba(214, 69, 123, 0.5);
+}
+.btn:active { transform: scale(0.96); }
+
+.signature {
+margin-top: 22px;
+font-size: 13px;
+color: #a08ab8;
+line-height: 1.6;
+}
+
+/* Взрыв сердечек по кнопке */
+.burst-heart {
+position: fixed;
+font-size: 28px;
+pointer-events: none;
+z-index: 9999;
+animation: burst 1.6s ease-out forwards;
+}
+@keyframes burst {
+0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+100% { transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="emoji-big">💖</div>
+<h1>Дорогая мама!</h1>
+<div class="subtitle" id="typed"></div>
+
+<div class="status">
+<span class="dot"></span>
+<span>Люблю тебя: уже 15 лет</span>
+</div>
+
+<div class="code-box">
+<div><span class="key">mom.name</span> = <span class="str">"самая лучшая"</span></div>
+<div><span class="key">mom.love</span> = <span class="val">float("inf")</span></div>
+<div><span class="key">mom.support</span> = <span class="str">"24/7"</span></div>
+<div><span class="key">mom.mood</span> = <span class="val">"счастье"</span></div>
+<div><span class="key">print</span>(<span class="str">"Спасибо, что ты есть ❤️"</span>)</div>
+</div>
+
+<button class="btn" onclick="burstHearts()">Нажми меня 💝</button>
+
+<div class="signature">
+С Днём матери!<br>
+Твой любимый сыночка
+</div>
+</div>
+
+<script>
+// ===== Парящие сердечки на фоне =====
+const heartEmojis = ['💖','💕','💗','💞','🌸','✨','💝'];
+function spawnFloatingHeart() {
+const h = document.createElement('div');
+h.className = 'floating-heart';
+h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+h.style.left = Math.random() * 100 + 'vw';
+h.style.fontSize = (16 + Math.random() * 22) + 'px';
+h.style.animationDuration = (8 + Math.random() * 8) + 's';
+document.body.appendChild(h);
+setTimeout(() => h.remove(), 16000);
+}
+setInterval(spawnFloatingHeart, 900);
+for (let i = 0; i < 5; i++) setTimeout(spawnFloatingHeart, i * 300);
+
+// ===== Печатающийся текст =====
+const text = 'Ты — наш главный пользователь и самый любимый человек 💕';
+const el = document.getElementById('typed');
+let i = 0;
+function type() {
+if (i <= text.length) {
+el.innerHTML = text.slice(0, i) + '<span class="cursor"></span>';
+i++;
+setTimeout(type, 45);
+}
+}
+setTimeout(type, 800);
+
+// ===== Взрыв сердечек по кнопке =====
+function burstHearts() {
+const btn = document.querySelector('.btn');
+const rect = btn.getBoundingClientRect();
+const cx = rect.left + rect.width / 2;
+const cy = rect.top + rect.height / 2;
+const emojis = ['💖','💕','💗','💝','✨','💞','🌸','💘'];
+
+for (let n = 0; n < 28; n++) {
+const h = document.createElement('div');
+h.className = 'burst-heart';
+h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+h.style.left = cx + 'px';
+h.style.top = cy + 'px';
+const angle = Math.random() * Math.PI * 2;
+const dist = 120 + Math.random() * 220;
+h.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+h.style.setProperty('--dy', Math.sin(angle) * dist - 80 + 'px');
+h.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+document.body.appendChild(h);
+setTimeout(() => h.remove(), 1700);
+}
+}
+</script>
+</body>
+</html>
